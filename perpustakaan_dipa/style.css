@@ -1,0 +1,134 @@
+/* === Global Style === */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  height: 100%;
+  color: #fff;
+}
+
+.page-bg {
+  background-size: cover;
+  background-position: center;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  filter: brightness(0.5);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  backdrop-filter: blur(6px);
+}
+
+/* === Navbar === */
+.navbar {
+      background: linear-gradient(to right, #004aad, #007bff);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .navbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .navbar .logo {
+      background: white;
+      color: #004aad;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .navlinks a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #f1f1f1;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .navlinks a:hover,
+    .navlinks .active {
+      color: #fff;
+      border-bottom: 2px solid white;
+    }
+
+/* === Form Container === */
+.container {
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.subtitle {
+  text-align: center;
+  color: #ddd;
+  margin-bottom: 16px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+input, select, textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  width: 100%;
+  outline: none;
+  color: #333;
+}
+textarea {
+  min-height: 80px;
+}
+.btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+.btn-primary {
+  background: linear-gradient(90deg, #0044cc, #007bff);
+  color: white;
+}
+.btn-primary:hover {
+  background: linear-gradient(90deg, #0055ee, #0090ff);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid #fff;
+  color: white;
+}
+.btn-outline:hover {
+  background: rgba(255,255,255,0.2);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+footer {
+  text-align: center;
+  padding: 10px;
+  margin-top: auto;
+  background: rgba(0,0,0,0.3);
+  font-size: 14px;
+}

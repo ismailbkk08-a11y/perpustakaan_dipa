@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pengembalian Buku - Perpustakaan Dipa</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #1e3c72, #2a5298);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      background-image: url(gambarPerpustakaan.jpg);
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.45);
+      z-index: -1;
+    }
+
+    .navbar {
+      background: linear-gradient(to right, #004aad, #007bff);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .navbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .navbar .logo {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+    .navlinks a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #f1f1f1;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .navlinks a:hover,
+    .navlinks .active {
+      color: #fff;
+      border-bottom: 2px solid white;
+    }
+
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label { 
+      font-weight: bold; 
+      color: #fff;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      box-sizing: border-box;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #1e90ff;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-left: 10px;
+    }
+
+    .btn:hover { background: #005bbb; }
+    
+    .btn-secondary {
+      background: #6c757d;
+    }
+    
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+
+    .footer { 
+      text-align: center; 
+      color: #cfd8ff; 
+      margin-top: 20px; 
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <div class="navbar">
+    <a href="indexutama.html" class="brand">
+      <img src="logooo.png" alt="Logo" class="logo">
+      Perpustakaan Dipa
+    </a>
+    <div class="navlinks">
+      <a href="indexutama.html">Beranda</a>
+      <a href="kunjungan.html" >Kunjungan</a>
+      <a href="peminjaman.html">Peminjaman</a>
+      <a href="pengembalian.html">Pengembalian</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Pengembalian Buku</h1>
+    <form id="returnForm">
+      <div class="form-group">
+        <label>Nama Peminjam</label>
+        <input type="text" id="nama" name="nama" required>
+      </div>
+
+      <div class="form-group">
+        <label>Judul Buku</label>
+        <input type="text" id="judul" name="judul" required>
+      </div>
+
+      <div class="form-group">
+        <label>Tanggal Peminjaman</label>
+        <input type="date" id="tglPinjam" name="tglPinjam" required>
+      </div>
+
+      <div class="form-group">
+        <label>Tanggal Pengembalian (Seharusnya)</label>
+        <input type="date" id="tglKembali" name="tglKembali" required>
+      </div>
+
+      <div class="form-group">
+        <label>Tanggal Dikembalikan (Aktual)</label>
+        <input type="date" id="tglDikembalikan" name="tglDikembalikan" required>
+      </div>
+
+      <div class="form-group">
+        <label>Denda (Rp)</label>
+        <input type="text" id="denda" name="denda" readonly>
+      </div>
+
+      <div style="text-align:right; margin-top:10px;">
+        <button type="reset" class="btn btn-secondary">Reset</button>
+        <button type="submit" class="btn">Simpan</button>
+      </div>
+    </form>
+
+    <div class="footer">Perpustakaan Dipa • Pengembalian</div>
+  </div>
+
+<script>
+  const dendaPerHari = 1000;
+
+  // Set tanggal hari ini untuk tanggal dikembalikan
+  document.getElementById('tglDikembalikan').valueAsDate = new Date();
+
+  // Auto-set tanggal kembali = tanggal pinjam + 7 hari
+  document.getElementById('tglPinjam').addEventListener('change', function() {
+    const tglPinjam = new Date(this.value);
+    const tglKembali = new Date(tglPinjam);
+    tglKembali.setDate(tglKembali.getDate() + 7);
+    document.getElementById('tglKembali').valueAsDate = tglKembali;
+    hitungDenda();
+  });
+
+  document.getElementById('tglDikembalikan').addEventListener('change', hitungDenda);
+  document.getElementById('tglKembali').addEventListener('change', hitungDenda);
+
+  function hitungDenda() {
+    const tglKembali = new Date(document.getElementById('tglKembali').value);
+    const tglDikembalikan = new Date(document.getElementById('tglDikembalikan').value);
+    
+    if (!tglKembali || !tglDikembalikan) return;
+
+    const diff = Math.floor((tglDikembalikan - tglKembali) / (1000 * 60 * 60 * 24));
+    const denda = diff > 0 ? diff * dendaPerHari : 0;
+    document.getElementById('denda').value = denda;
+  }
+
+  document.getElementById('returnForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const fd = new FormData(e.target);
+
+    try {
+      const res = await fetch('http://localhost/perpustakaan_dipa/server.php?action=addReturn', {
+        method: 'POST',
+        body: fd
+      });
+
+      const text = await res.text();
+      console.log('Response:', text); // Debug
+
+      try {
+        const data = JSON.parse(text);
+        if (data.status === 'success') {
+          alert('✅ ' + data.message);
+          document.getElementById('returnForm').reset();
+          document.getElementById('tglDikembalikan').valueAsDate = new Date();
+        } else {
+          alert('⚠️ ' + data.message);
+        }
+      } catch {
+        alert('⚠️ Respon server tidak valid:\n' + text);
+      }
+    } catch (err) {
+      alert('❌ Terjadi kesalahan koneksi ke server: ' + err.message);
+    }
+  });
+</script>
+
+</body>
+</html>

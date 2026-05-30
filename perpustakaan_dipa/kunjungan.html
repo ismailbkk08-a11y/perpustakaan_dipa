@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Kunjungan - Perpustakaan Dipa</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #1e3c72, #2a5298);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      background-image: url(gambarbg.jpg);
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.45);
+      z-index: -1;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(to right, #004aad, #007bff);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .navbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .navbar .logo {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .navlinks a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #f1f1f1;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .navlinks a:hover,
+    .navlinks .active {
+      color: #fff;
+      border-bottom: 2px solid white;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1rem;
+      color: #cfd8ff;
+      margin-bottom: 30px;
+    }
+
+    /* Form */
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: 1/-1;
+    }
+
+    label {
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      background: rgba(255,255,255,1);
+      box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.3);
+    }
+
+    /* Checkbox Group */
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .checkbox-item:hover {
+      background: rgba(255,255,255,0.25);
+      transform: translateX(5px);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #1e90ff;
+    }
+
+    .checkbox-item label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    /* Info Box */
+    .info-box {
+      background: rgba(30, 144, 255, 0.2);
+      border-left: 4px solid #1e90ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      grid-column: 1/-1;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: #cfd8ff;
+      font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .button-group {
+      grid-column: 1/-1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: #1e90ff;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #005bbb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 144, 255, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid #fff;
+      color: #fff;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #cfd8ff;
+      font-size: 0.9rem;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      background: rgba(0, 200, 81, 0.2);
+      border-left: 4px solid #00c851;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      grid-column: 1/-1;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .navlinks {
+        margin-top: 10px;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="indexutama.html" class="brand">
+      <img src="logooo.png" alt="Logo" class="logo">
+      Perpustakaan Dipa
+    </a>
+    <div class="navlinks">
+      <a href="indexutama.html">Beranda</a>
+      <a href="kunjungan.html" >Kunjungan</a>
+      <a href="peminjaman.html">Peminjaman</a>
+      <a href="pengembalian.html">Pengembalian</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+
+  <!-- Container -->
+  <div class="container">
+    <h1>
+      📝 Form Kunjungan Perpustakaan
+    </h1>
+    <div class="subtitle">Silakan isi data kunjungan Anda</div>
+
+    <form id="kunjunganForm">
+      <!-- Info Box -->
+      <div class="info-box">
+        <p>ℹ️ Form ini digunakan untuk memantau dan mencatat setiap kunjungan ke perpustakaan. Data Anda akan membantu kami meningkatkan kualitas layanan.</p>
+      </div>
+
+      <!-- Nama / NIM -->
+      <div class="form-group">
+        <label>Nama Lengkap / NIM <span style="color: #ff6b6b;">*</span></label>
+        <input type="text" id="nama" name="nama" required placeholder="Contoh: Ahmad Hidayat / 2021010001">
+      </div>
+
+      <!-- Jurusan -->
+      <div class="form-group">
+        <label>Jurusan / Instansi <span style="color: #ff6b6b;">*</span></label>
+        <select id="jurusan" name="jurusan" required>
+          <option value="">-- Pilih Jurusan --</option>
+          <option>Teknik Informatika</option>
+          <option>Sistem Informasi</option>
+          <option>Rekayasa Perangkat Lunak</option>
+          <option>Bisnis Digital</option>
+          <option>Kewirausahaan</option>
+          <option>Instansi Diluar Perpustakaan</option>
+        </select>
+      </div>
+
+      <!-- Tanggal Kunjungan -->
+      <div class="form-group">
+        <label>Tanggal Kunjungan <span style="color: #ff6b6b;">*</span></label>
+        <input type="date" id="tanggal" name="tanggal" required>
+      </div>
+
+      <!-- Waktu Masuk -->
+      <div class="form-group">
+        <label>Waktu Masuk <span style="color: #ff6b6b;">*</span></label>
+        <input type="time" id="waktu_masuk" name="waktu_masuk" required>
+      </div>
+
+      <!-- Tujuan Kunjungan (Checkbox) -->
+      <div class="form-group full">
+        <label>Tujuan Kunjungan <span style="color: #ff6b6b;">*</span></label>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="tujuan1" name="tujuan[]" value="Membaca">
+            <label for="tujuan1">📖 Membaca/Mengerjakan Tugas</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="tujuan2" name="tujuan[]" value="Mengerjakan Tugas">
+            <label for="tujuan2">✍️ Konsultasi Skripsi Dengan Pihak Perpus</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="tujuan3" name="tujuan[]" value="Referensi Akademik">
+            <label for="tujuan3">🗂️ Menyetor Skripsi/Buku</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="tujuan4" name="tujuan[]" value="Menilai Kualitas Pelayanan">
+            <label for="tujuan4">⭐ Menilai Kualitas Pelayanan</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="tujuan5" name="tujuan[]" value="Pengurusan Berkas">
+            <label for="tujuan5">📄 Pengurusan Surat Bebas Pestaka</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="tujuan6" name="tujuan[]" value="Lainnya">
+            <label for="tujuan6">📚 Meminjam/Mengembalikan Buku</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catatan Tambahan -->
+      <div class="form-group full">
+        <label>Catatan Tambahan (Opsional)</label>
+        <input type="text" id="catatan" name="catatan" placeholder="Tuliskan jika ada keperluan khusus">
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-message" id="successMessage">
+        <p style="color: #00c851; font-weight: bold; font-size: 1.1rem;">✅ Data kunjungan berhasil disimpan!</p>
+        <p style="color: #cfd8ff; margin-top: 10px;">Terima kasih telah mengisi form kunjungan. Selamat berkunjung di Perpustakaan Dipa!</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <button type="button" class="btn btn-ghost" onclick="resetForm()">Reset</button>
+        <button type="submit" class="btn btn-primary">💾 Simpan Data</button>
+      </div>
+    </form>
+
+    <div class="footer">Perpustakaan Dipa • Kunjungan © 2025</div>
+  </div>
+
+  <script>
+    // Set tanggal dan waktu otomatis
+    document.getElementById('tanggal').valueAsDate = new Date();
+    
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('waktu_masuk').value = `${hours}:${minutes}`;
+
+    // API endpoint
+    const API = 'http://localhost/perpustakaan_dipa/server.php?action=tambah_kunjungan';
+
+    // Handle form submit
+    document.getElementById('kunjunganForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Validasi checkbox (minimal 1 terpilih)
+      const checkboxes = document.querySelectorAll('input[name="tujuan[]"]:checked');
+      if (checkboxes.length === 0) {
+        alert('⚠️ Silakan pilih minimal 1 tujuan kunjungan!');
+        return;
+      }
+
+      // Ambil data form
+      const formData = new FormData(e.target);
+      
+      // Convert checkbox array to string
+      const tujuanArray = [];
+      checkboxes.forEach(cb => tujuanArray.push(cb.value));
+      formData.delete('tujuan[]');
+      formData.append('tujuan', tujuanArray.join(', '));
+
+      try {
+        const res = await fetch(API, {
+          method: 'POST',
+          body: formData
+        });
+
+        const text = await res.text();
+        console.log('Response:', text);
+
+        try {
+          const data = JSON.parse(text);
+          if (data.status === 'success') {
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ 
+              behavior: 'smooth', 
+              block: 'center' 
+            });
+
+            // Reset form after 2 seconds
+            setTimeout(() => {
+              resetForm();
+              document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+          } else {
+            alert('⚠️ ' + (data.message || 'Gagal menyimpan data!'));
+          }
+        } catch {
+          alert('⚠️ Respon server tidak valid:\n' + text);
+        }
+      } catch (err) {
+        alert('❌ Terjadi kesalahan koneksi:\n' + err.message);
+      }
+    });
+
+    // Reset form function
+    function resetForm() {
+      document.getElementById('kunjunganForm').reset();
+      
+      // Reset tanggal dan waktu ke hari ini
+      document.getElementById('tanggal').valueAsDate = new Date();
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('waktu_masuk').value = `${hours}:${minutes}`;
+
+      // Uncheck all checkboxes
+      document.querySelectorAll('input[name="tujuan[]"]').forEach(cb => {
+        cb.checked = false;
+      });
+    }
+
+    // Interactive checkbox styling
+    document.querySelectorAll('.checkbox-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (e.target.tagName !== 'INPUT') {
+          const checkbox = this.querySelector('input[type="checkbox"]');
+          checkbox.checked = !checkbox.checked;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

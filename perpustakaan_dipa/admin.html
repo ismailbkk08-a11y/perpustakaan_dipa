@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Admin - Perpustakaan Dipa</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0d1b3f, #1e3c72, #2a5298);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      background-image: url(gambaradmin.jpeg);
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.45);
+      z-index: -1;
+    }
+    .navbar {
+      background: linear-gradient(to right, #004aad, #007bff);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .navbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .navbar .logo {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+    .navlinks a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #f1f1f1;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .navlinks a:hover,
+    .navlinks .active {
+      color: #fff;
+      border-bottom: 2px solid white;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 60px auto;
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #cfd8ff;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-bottom: 30px;
+      gap: 10px;
+    }
+    .stat-box {
+      flex: 1 1 200px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .stat-box h2 {
+      font-size: 2rem;
+      margin: 0;
+      color: #00d0ff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    tr:nth-child(even) {
+      background: rgba(255,255,255,0.08);
+    }
+    button.action {
+      background: #1e90ff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      margin: 0 3px;
+    }
+    button.delete { background: #ff3b3b; }
+    button.save { background: #00c851; }
+    .login-box {
+      text-align: center;
+    }
+    .login-box input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px;
+      width: 70%;
+      max-width: 320px;
+      outline: none;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+    }
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #1e90ff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #005bbb; }
+    .footer {
+      text-align: center;
+      color: #cfd8ff;
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="indexutama.html" class="brand">
+      <img src="logooo.png" alt="Logo" class="logo">
+      Perpustakaan Dipa
+    </a>
+    <div class="navlinks">
+      <a href="indexutama.html">Beranda</a>
+    </div>
+  </div>
+
+  <div class="container" id="loginContainer">
+    <h1>Login Admin</h1>
+    <div class="subtitle">Masukkan password untuk mengakses dashboard</div>
+    <div class="login-box">
+      <input type="password" id="password" placeholder="Masukkan password admin">
+      <br>
+      <button class="btn" onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <div class="container" id="adminContainer" style="display:none;">
+    <h1>📊 Dashboard Admin</h1>
+    <div class="subtitle">Kelola Data Peminjaman & Pengembalian Buku</div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h2 id="jumlahPeminjaman">0</h2>
+        <p>Total Buku Dipinjam</p>
+      </div>
+      <div class="stat-box">
+        <h2 id="jumlahPengembalian">0</h2>
+        <p>Total Buku Dikembalikan</p>
+      </div>
+      <div class="stat-box">
+        <h2 id="jumlahKunjungan">0</h2>
+        <p>Total Kunjungan</p>
+      </div>
+    </div>
+
+    <h3>📘 Data Peminjaman</h3>
+    <div class="table-wrapper">
+      <table id="tabelPeminjaman">
+        <thead>
+          <tr><th>Nama</th><th>NIM</th><th>Judul Buku</th><th>Tanggal Pinjam</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>📗 Data Pengembalian</h3>
+    <div class="table-wrapper">
+      <table id="tabelPengembalian">
+        <thead>
+          <tr><th>Nama</th><th>Judul Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Tgl Dikembalikan</th><th>Denda</th><th>Aksi</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>👥 Data Kunjungan Perpustakaan</h3>
+    <div class="table-wrapper">
+      <table id="tabelKunjungan">
+        <thead>
+          <tr><th>Nama/NIM</th><th>Jurusan</th><th>Tanggal</th><th>Waktu</th><th>Tujuan</th><th>Catatan</th><th>Aksi</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="footer">Perpustakaan Dipa • Dashboard Admin © 2025</div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost/perpustakaan_dipa/server.php';
+
+    function login() {
+      const pass = document.getElementById("password").value;
+      if (pass === "adminperpus123") {
+        document.getElementById("loginContainer").style.display = "none";
+        document.getElementById("adminContainer").style.display = "block";
+        loadData();
+      } else {
+        alert("⚠️ Password salah!");
+      }
+    }
+
+    function loadData() {
+      fetch(API_BASE + "?action=getAll")
+        .then(res => res.text())
+        .then(text => {
+          console.log('Raw response:', text);
+          return JSON.parse(text);
+        })
+        .then(data => {
+          const pTable = document.querySelector("#tabelPeminjaman tbody");
+          const kTable = document.querySelector("#tabelPengembalian tbody");
+          const vTable = document.querySelector("#tabelKunjungan tbody");
+          pTable.innerHTML = "";
+          kTable.innerHTML = "";
+          vTable.innerHTML = "";
+
+          let totalPinjam = 0, totalKembali = 0, totalKunjungan = 0;
+
+          // Data Peminjaman
+          if (data.peminjaman && Array.isArray(data.peminjaman)) {
+            data.peminjaman.forEach(item => {
+              totalPinjam++;
+              const statusColor = item.status === 'dikembalikan' ? '#00c851' : '#ffa726';
+              pTable.innerHTML += `
+                <tr data-id="${item.id}">
+                  <td contenteditable="true">${item.nama || ''}</td>
+                  <td contenteditable="true">${item.nim || ''}</td>
+                  <td contenteditable="true">${item.judul || ''}</td>
+                  <td contenteditable="true">${item.tgl || ''}</td>
+                  <td style="color: ${statusColor}">${item.status || 'dipinjam'}</td>
+                  <td>
+                    <button class="action save" onclick="updateLoan(${item.id}, this)">💾</button>
+                    <button class="action delete" onclick="deleteLoan(${item.id})">🗑️</button>
+                  </td>
+                </tr>`;
+            });
+          }
+
+          // Data Pengembalian
+          if (data.pengembalian && Array.isArray(data.pengembalian)) {
+            data.pengembalian.forEach(item => {
+              totalKembali++;
+              kTable.innerHTML += `
+                <tr data-id="${item.id}">
+                  <td contenteditable="true">${item.nama || ''}</td>
+                  <td contenteditable="true">${item.judul || ''}</td>
+                  <td contenteditable="true">${item.tanggal_pinjam || ''}</td>
+                  <td contenteditable="true">${item.tanggal_kembali || ''}</td>
+                  <td contenteditable="true">${item.tanggal_dikembalikan || ''}</td>
+                  <td>Rp ${parseInt(item.denda || 0).toLocaleString()}</td>
+                  <td>
+                    <button class="action save" onclick="updateReturn(${item.id}, this)">💾</button>
+                    <button class="action delete" onclick="deleteReturn(${item.id})">🗑️</button>
+                  </td>
+                </tr>`;
+            });
+          }
+
+          // Data Kunjungan
+          if (data.kunjungan && Array.isArray(data.kunjungan)) {
+            data.kunjungan.forEach(item => {
+              totalKunjungan++;
+              vTable.innerHTML += `
+                <tr data-id="${item.id}">
+                  <td contenteditable="true">${item.nama || ''}</td>
+                  <td contenteditable="true">${item.jurusan || ''}</td>
+                  <td contenteditable="true">${item.tanggal || ''}</td>
+                  <td contenteditable="true">${item.waktu_masuk || ''}</td>
+                  <td contenteditable="true" style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${item.tujuan || ''}">${item.tujuan || ''}</td>
+                  <td contenteditable="true" style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${item.catatan || ''}">${item.catatan || '-'}</td>
+                  <td>
+                    <button class="action save" onclick="updateVisit(${item.id}, this)">💾</button>
+                    <button class="action delete" onclick="deleteVisit(${item.id})">🗑️</button>
+                  </td>
+                </tr>`;
+            });
+          }
+
+          document.getElementById("jumlahPeminjaman").textContent = totalPinjam;
+          document.getElementById("jumlahPengembalian").textContent = totalKembali;
+          document.getElementById("jumlahKunjungan").textContent = totalKunjungan;
+        })
+        .catch(err => {
+          console.error('Error:', err);
+          alert("❌ Gagal memuat data: " + err.message);
+        });
+    }
+
+    function updateLoan(id, btn) {
+      const tr = btn.closest("tr");
+      const tds = tr.querySelectorAll("td");
+      
+      const fd = new URLSearchParams({
+        id: id,
+        nama: tds[0].textContent,
+        nim: tds[1].textContent,
+        judul: tds[2].textContent,
+        tgl: tds[3].textContent,
+        status: tds[4].textContent
+      });
+
+      fetch(API_BASE + "?action=updateLoan", {
+        method: "POST",
+        body: fd
+      })
+      .then(r => r.json())
+      .then(data => {
+        alert(data.message || 'Data diperbarui');
+        loadData();
+      })
+      .catch(err => alert('Error: ' + err.message));
+    }
+
+    function deleteLoan(id) {
+      if (!confirm("Hapus data ini?")) return;
+      fetch(API_BASE + "?action=deleteLoan&id=" + id)
+        .then(r => r.json())
+        .then(data => {
+          alert(data.message);
+          loadData();
+        })
+        .catch(err => alert('Error: ' + err.message));
+    }
+
+    function updateReturn(id, btn) {
+      const tr = btn.closest("tr");
+      const tds = tr.querySelectorAll("td");
+      
+      const fd = new URLSearchParams({
+        id: id,
+        nama: tds[0].textContent,
+        judul: tds[1].textContent,
+        tanggal_pinjam: tds[2].textContent,
+        tanggal_kembali: tds[3].textContent,
+        tanggal_dikembalikan: tds[4].textContent
+      });
+
+      fetch(API_BASE + "?action=updateReturn", {
+        method: "POST",
+        body: fd
+      })
+      .then(r => r.json())
+      .then(data => {
+        alert(data.message || 'Data diperbarui');
+        loadData();
+      })
+      .catch(err => alert('Error: ' + err.message));
+    }
+
+    function deleteReturn(id) {
+      if (!confirm("Hapus data ini?")) return;
+      fetch(API_BASE + "?action=deleteReturn&id=" + id)
+        .then(r => r.json())
+        .then(data => {
+          alert(data.message);
+          loadData();
+        })
+        .catch(err => alert('Error: ' + err.message));
+    }
+
+    function updateVisit(id, btn) {
+      const tr = btn.closest("tr");
+      const tds = tr.querySelectorAll("td");
+      
+      const fd = new URLSearchParams({
+        id: id,
+        nama: tds[0].textContent,
+        jurusan: tds[1].textContent,
+        tanggal: tds[2].textContent,
+        waktu_masuk: tds[3].textContent,
+        tujuan: tds[4].textContent,
+        catatan: tds[5].textContent
+      });
+
+      fetch(API_BASE + "?action=updateVisit", {
+        method: "POST",
+        body: fd
+      })
+      .then(r => r.json())
+      .then(data => {
+        alert(data.message || 'Data diperbarui');
+        loadData();
+      })
+      .catch(err => alert('Error: ' + err.message));
+    }
+
+    function deleteVisit(id) {
+      if (!confirm("Hapus data kunjungan ini?")) return;
+      fetch(API_BASE + "?action=deleteVisit&id=" + id)
+        .then(r => r.json())
+        .then(data => {
+          alert(data.message);
+          loadData();
+        })
+        .catch(err => alert('Error: ' + err.message));
+    }
+  </script>
+</body>
+</html>
